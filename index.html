@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#252a31">
+<meta name="description" content="簡潔、私密的個人訂閱支出管理器">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>訂閱管理器｜Subscription Tracker</title>
+<style>
+:root{--bg:#f6f7f8;--surface:#fff;--text:#20242a;--muted:#858b94;--line:#e9ebee;--accent:#252a31;--soft:#f0f2f4;--green:#477b62;--red:#b85b5b;--shadow:0 8px 30px rgba(22,29,37,.045)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1100px;margin:auto;padding:34px 28px 60px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}.brand{display:flex;align-items:center;gap:12px}.mark{width:38px;height:38px;border-radius:12px;background:#252a31;color:white;display:grid;place-items:center;font-weight:700;font-size:17px}.brand h1{font-size:17px;margin:0;font-weight:650;letter-spacing:-.3px}.brand p{font-size:12px;color:var(--muted);margin:1px 0 0}.header-note{font-size:12px;color:var(--muted)}
+.hero{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}.eyebrow{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}.hero h2{font-size:27px;letter-spacing:-.8px;margin:5px 0 0}.primary{background:var(--accent);color:white;border:0;border-radius:10px;padding:11px 17px;font-weight:600}.primary:hover{background:#414852}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px}.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:19px 20px;box-shadow:var(--shadow)}.stat-label{font-size:12px;color:var(--muted)}.stat-value{font-size:25px;font-weight:650;letter-spacing:-.7px;margin-top:7px}.stat-sub{font-size:11px;color:var(--muted);margin-top:3px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.panel-head{display:flex;align-items:center;justify-content:space-between;padding:20px 21px 15px}.panel-head h3{font-size:15px;margin:0;font-weight:650}.count{font-size:12px;color:var(--muted)}
+.toolbar{display:flex;gap:10px;padding:0 21px 16px}.search{flex:1;min-width:0}.search input,.toolbar select{width:100%;border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 11px;outline:none;color:var(--text)}input:focus,select:focus{border-color:#aab1ba!important;box-shadow:0 0 0 3px #252a310d}
+.list{padding:0 21px 8px}.item{display:grid;grid-template-columns:minmax(0,1.7fr) .8fr .9fr .8fr auto;gap:12px;align-items:center;padding:15px 0;border-top:1px solid var(--line)}.service{display:flex;align-items:center;gap:12px;min-width:0}.avatar{width:39px;height:39px;flex:none;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-weight:650;color:#515963}.service-name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.service-meta{font-size:11px;color:var(--muted);margin-top:2px}.cell-label{font-size:10px;color:var(--muted);display:none}.amount{font-weight:600;font-variant-numeric:tabular-nums}.subtle{font-size:12px;color:var(--muted)}.status{font-size:11px;border-radius:20px;padding:4px 8px;background:#edf4ef;color:var(--green);display:inline-block}.status.paused{background:#f1f2f3;color:#777e87}.actions{display:flex;gap:6px;justify-content:flex-end}.icon-btn{border:1px solid var(--line);background:white;border-radius:8px;padding:6px 9px;color:#626a73;font-size:12px}.icon-btn:hover{background:var(--soft)}.empty{text-align:center;padding:48px 15px;color:var(--muted)}.empty strong{display:block;color:var(--text);font-weight:600;margin-bottom:5px}
+.upcoming{margin-top:17px;padding:18px 21px}.upcoming h3{font-size:14px;margin:0 0 12px}.up-row{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid var(--line);font-size:13px}.up-row:first-of-type{border-top:0}.up-date{color:var(--muted);font-size:12px}
+.overlay{position:fixed;inset:0;background:#15191f66;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.overlay.show{display:flex}.modal{width:min(480px,100%);background:white;border-radius:17px;padding:23px;box-shadow:0 20px 70px #0003;max-height:92vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.modal h3{margin:0;font-size:18px}.close{border:0;background:var(--soft);border-radius:8px;width:30px;height:30px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:#656c75}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;background:#fff;outline:none}.form-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}.secondary{background:white;border:1px solid var(--line);border-radius:9px;padding:10px 14px}.form-actions .primary{padding:10px 16px}.foot{font-size:11px;color:var(--muted);text-align:center;margin-top:19px}
+@media(max-width:700px){.app{padding:23px 15px 40px}.header-note{display:none}.hero{align-items:center}.hero h2{font-size:23px}.stats{gap:8px}.stat{padding:14px 12px}.stat-value{font-size:20px}.stat-sub{font-size:10px}.item{grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:13px 0}.item .mobile-detail{display:flex;gap:12px;grid-column:1/-1;padding-left:51px}.item .mobile-detail>div{min-width:75px}.item .actions{grid-column:2;grid-row:1}.toolbar{padding:0 14px 13px}.list{padding:0 14px 6px}.panel-head{padding:17px 14px 13px}.upcoming{padding:16px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="mark">S</div><div><h1>Subscription Tracker</h1><p>訂閱管理器</p></div></div><div style="display:flex;align-items:center;gap:12px"><button class="icon-btn" id="installBtn" hidden>安裝 App</button><div class="header-note">PRIVATE · YOUR DATA STAYS ON THIS DEVICE</div></div></header>
+<section class="hero"><div><div class="eyebrow">Overview / 總覽</div><h2>訂閱支出</h2></div><button class="primary" id="addBtn">＋ 新增訂閱</button></section>
+<section class="stats">
+<div class="stat"><div class="stat-label">每月預估支出</div><div class="stat-value" id="monthlyTotal">NT$ 0</div><div class="stat-sub">以月均方式換算有效訂閱</div></div>
+<div class="stat"><div class="stat-label">年度預估支出</div><div class="stat-value" id="yearlyTotal">NT$ 0</div><div class="stat-sub">每月預估支出 × 12</div></div>
+<div class="stat"><div class="stat-label">有效訂閱</div><div class="stat-value" id="activeCount">0</div><div class="stat-sub" id="pausedCount">0 項已暫停</div></div>
+</section>
+<section class="panel">
+<div class="panel-head"><h3>所有訂閱</h3><span class="count" id="itemCount">0 項目</span></div>
+<div class="toolbar"><div class="search"><input id="search" placeholder="搜尋訂閱名稱…"></div><select id="filter" aria-label="篩選狀態" style="max-width:130px"><option value="all">全部狀態</option><option value="active">有效</option><option value="paused">已暫停</option></select></div>
+<div class="list" id="list"></div>
+</section>
+<section class="panel upcoming"><h3>接下來的扣款</h3><div id="upcomingList" class="subtle">尚無扣款資料</div></section>
+<div class="foot">資料只儲存在這台裝置的瀏覽器中，不會上傳雲端。若清除網站資料，訂閱紀錄可能一併刪除，建議定期備份。</div>
+</div>
+<div class="overlay" id="overlay"><form class="modal" id="subForm">
+<div class="modal-head"><h3 id="modalTitle">新增訂閱</h3><button type="button" class="close" id="closeBtn">×</button></div>
+<div class="form-grid">
+<div class="field full"><label for="name">訂閱名稱 *</label><input id="name" required placeholder="例如：Netflix、Spotify"></div>
+<div class="field"><label for="price">費用 *</label><input id="price" type="number" min="0" step="1" required placeholder="例如：320"></div>
+<div class="field"><label for="cycle">付款週期</label><select id="cycle"><option value="monthly">每月</option><option value="yearly">每年</option><option value="weekly">每週</option><option value="quarterly">每季</option></select></div>
+<div class="field"><label for="date">下次扣款日 *</label><input id="date" type="date" required></div>
+<div class="field"><label for="category">分類</label><select id="category"><option>影音娛樂</option><option>音樂</option><option>軟體工具</option><option>雲端儲存</option><option>遊戲</option><option>生活服務</option><option>其他</option></select></div>
+<div class="field"><label for="payment">付款方式</label><input id="payment" placeholder="例如：信用卡末四碼 1234"></div>
+<div class="field"><label for="status">狀態</label><select id="status"><option value="active">有效</option><option value="paused">已暫停</option></select></div>
+<div class="field full"><label for="note">備註（選填）</label><input id="note" placeholder="例如：家庭方案、學生優惠到期日"></div>
+</div>
+<div class="form-actions"><button type="button" class="secondary" id="cancelBtn">取消</button><button class="primary" type="submit">儲存訂閱</button></div>
+</form></div>
+<script>
+const KEY='subscription-tracker-v1';
+let subs=JSON.parse(localStorage.getItem(KEY)||'[]'),editing=null;
+const $=id=>document.getElementById(id);
+const money=n=>'NT$ '+Math.round(n).toLocaleString('zh-TW');
+const cycleLabel={monthly:'每月',yearly:'每年',weekly:'每週',quarterly:'每季'};
+const monthlyEquivalent=s=>s.cycle==='yearly'?s.price/12:s.cycle==='weekly'?s.price*52/12:s.cycle==='quarterly'?s.price/3:s.price;
+const save=()=>localStorage.setItem(KEY,JSON.stringify(subs));
+const today=()=>{let d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+const fmtDate=d=>{if(!d)return '未設定';let x=new Date(d+'T00:00:00');return `${x.getMonth()+1}/${x.getDate()}`};
+function render(){
+ const active=subs.filter(s=>s.status==='active'),monthly=active.reduce((a,s)=>a+monthlyEquivalent(s),0);
+ $('monthlyTotal').textContent=money(monthly);$('yearlyTotal').textContent=money(monthly*12);$('activeCount').textContent=active.length;$('pausedCount').textContent=`${subs.length-active.length} 項已暫停`;$('itemCount').textContent=`${subs.length} 項目`;
+ const q=$('search').value.toLowerCase(),f=$('filter').value;
+ const shown=subs.filter(s=>s.name.toLowerCase().includes(q)&&(f==='all'||s.status===f));
+ $('list').innerHTML=shown.length?shown.map(s=>`<div class="item">
+ <div class="service"><div class="avatar">${escapeHtml(s.name.trim().charAt(0).toUpperCase()||'S')}</div><div style="min-width:0"><div class="service-name">${escapeHtml(s.name)}</div><div class="service-meta">${escapeHtml(s.category)} · ${cycleLabel[s.cycle]}</div></div></div>
+ <div><div class="cell-label">費用</div><div class="amount">${money(s.price)}</div><div class="subtle">${cycleLabel[s.cycle]}</div></div>
+ <div><div class="cell-label">下次扣款</div><div>${fmtDate(s.date)}</div><div class="subtle">${escapeHtml(s.payment||'未填付款方式')}</div></div>
+ <div><span class="status ${s.status==='paused'?'paused':''}">${s.status==='active'?'有效':'已暫停'}</span></div>
+ <div class="actions"><button class="icon-btn" data-edit="${s.id}">編輯</button><button class="icon-btn" data-delete="${s.id}">刪除</button></div>
+ </div>`).join(''):`<div class="empty"><strong>${subs.length?'找不到符合的訂閱':'目前還沒有訂閱項目'}</strong>${subs.length?'試試其他搜尋條件，或切換狀態篩選。':'新增第一筆訂閱，開始掌握每月固定支出。'}</div>`;
+ const upcoming=active.filter(s=>s.date).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,5);
+ $('upcomingList').innerHTML=upcoming.length?upcoming.map(s=>`<div class="up-row"><span>${escapeHtml(s.name)}</span><span><span class="up-date">${fmtDate(s.date)}　</span><b>${money(s.price)}</b></span></div>`).join(''):'尚無有效訂閱的扣款日期。';
+}
+function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function openModal(s=null){editing=s?.id??null;$('modalTitle').textContent=s?'編輯訂閱':'新增訂閱';$('name').value=s?.name||'';$('price').value=s?.price??'';$('cycle').value=s?.cycle||'monthly';$('date').value=s?.date||today();$('category').value=s?.category||'影音娛樂';$('payment').value=s?.payment||'';$('status').value=s?.status||'active';$('note').value=s?.note||'';$('overlay').classList.add('show');$('name').focus();}
+function closeModal(){$('overlay').classList.remove('show');}
+$('addBtn').onclick=()=>openModal();$('closeBtn').onclick=closeModal;$('cancelBtn').onclick=closeModal;
+$('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))closeModal()});
+$('subForm').onsubmit=e=>{e.preventDefault();const item={id:editing||String(Date.now()),name:$('name').value.trim(),price:Number($('price').value),cycle:$('cycle').value,date:$('date').value,category:$('category').value,payment:$('payment').value.trim(),status:$('status').value,note:$('note').value.trim()};if(editing)subs=subs.map(s=>s.id===editing?item:s);else subs.push(item);save();render();closeModal();};
+$('list').onclick=e=>{const edit=e.target.dataset.edit,del=e.target.dataset.delete;if(edit){const s=subs.find(x=>x.id===edit);openModal(s)}if(del&&confirm('確定要刪除這筆訂閱嗎？')){subs=subs.filter(s=>s.id!==del);save();render()}};
+$('search').oninput=render;$('filter').onchange=render;
+render();
+
+let deferredInstallPrompt=null;
+const installBtn=document.getElementById('installBtn');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;installBtn.hidden=false;});
+installBtn.addEventListener('click',async()=>{if(!deferredInstallPrompt)return;deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;installBtn.hidden=true;});
+window.addEventListener('appinstalled',()=>{installBtn.hidden=true;});
+if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body></html>
